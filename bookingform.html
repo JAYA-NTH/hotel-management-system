@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel booking form</title>
+    <link rel="stylesheet" href="bookstyle.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+</head>
+
+<body>
+
+    <header class="header">
+    <nav>
+        <button type="submit" name="logout-submit" ><a href="index.html">Signout</a></button>
+    </nav>
+    </header>
+
+
+
+    <div class="container">
+
+        <div id="form">
+            <h1 class="text-black text-center">Book Room</h1>
+            <div class="alert">Your Registration request sending is Successful!</div>
+            <form id="RegistrationForm">
+
+                <div id="first-group">
+
+                    <div id="content">
+
+                        <label>First Name</label>
+                        <i class="fa fa-user" aria-hidden="true"></i>
+                        <input type="text" name="firstname" id="firstname" placeholder="First name" required>
+
+                    </div>
+
+                    <div id="content">
+
+                        <label>Phone Number</label>
+                        <i class="fa fa-phone" aria-hidden="true"></i>
+                        <input type="tel" maxlength="10" name="phonenumber" id="phonenumber" pattern="[0-9]{10}" placeholder="Phone number" required>
+
+                    </div>
+
+                    <div id="content">
+
+                        <label>Arrival Date&Time</label>
+                        <i class="fa fa-calendar" aria-hidden="true"></i>
+                        <input type="datetime-local" name="arrival" id="arrival" placeholder="Arrival Date" required>
+
+                    </div>
+
+                    <div id="content">
+
+                        <label>No.Of Persons</label>
+                        <i class="fa fa-users" aria-hidden="true"></i>
+
+                        <input type="number" min=0 name="persons" id="persons" placeholder="No of Persons" required>
+
+                    </div>
+
+                </div>
+
+                <div id="second-group">
+
+                    <div id="content">
+
+                        <label>Last Name</label>
+                        <i class="fa fa-user" aria-hidden="true"></i>
+                        <input type="text" name="lastname" id="lastname" placeholder="Last name" required>
+
+                    </div>
+
+                    <div id="content">
+
+                        <label>Email</label>
+                        <i class="fa fa-envelope-o" aria-hidden="true"></i>
+                        <input type="email" name="email" id="email" pattern="([A-Za-z0-9][._]?)+[A-Za-z0-9]@[A-Za-z0-9]+(\.?[A-Za-z0-9]){2}\.(com?|net|org)+(\.[A-Za-z0-9]{2,4})?" title="Wrong email!" placeholder="Email" required>
+
+                    </div>
+
+                    <div id="content">
+
+                        <label>Depature Date&Time</label>
+                        <i class="fa fa-calendar" aria-hidden="true"></i>
+                        <input type="datetime-local" name="depature" id="depature" placeholder="Depature date" required>
+                    </div>
+
+                    <div id="content">
+                        <label>Select Room</label>
+                        <i class="fa fa-users" aria-hidden="true"></i>
+                        <select name="room" id="room" style="background-color: transparent" required>
+                            <option value="Select Room">Select Room</option>
+                            <option value="Single Room">Single Room</option>
+                            <option value="Duplex Room">Duplex Room</option>
+                            <option value="Suite Room">Suite Room</option>
+                        </select>
+
+                    </div>
+
+                </div>
+                <button type="submit" value="Submit" id="submit">Book Now</button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/5.5.9/firebase.js"></script>
+    <script>
+        // Initialize Firebase
+        var config = {
+            apiKey: "AIzaSyDt9DX6gbUE046zdPIC3jTdEdueR0_Nd8M",
+            authDomain: "hotel-reservation-1086c.firebaseapp.com",
+            databaseURL: "https://hotel-reservation-1086c-default-rtdb.firebaseio.com",
+            projectId: "hotel-reservation-1086c",
+            storageBucket: "hotel-reservation-1086c.appspot.com",
+            messagingSenderId: "1004303869032",
+            appId: "1:1004303869032:web:24744adaadc26a10bf47dd"
+                //PASTE HERE YOUR CODE
+        };
+        firebase.initializeApp(config);
+
+        //Reference messages collection
+        let messagesRef = firebase.database().ref('messages');
+
+        //listen to form
+        document.getElementById('RegistrationForm').addEventListener('submit', submitForm);
+
+        function submitForm(e) {
+            e.preventDefault();
+
+            // get Values
+            let firstname = getInputVal('firstname');
+            let lastname = getInputVal('lastname');
+            let phonenumber = getInputVal('phonenumber');
+            let email = getInputVal('email');
+            let arrival = getInputVal('arrival');
+            let depature = getInputVal('depature');
+            let persons = getInputVal('persons');
+            let room = getInputVal('room');
+
+            //save message
+
+            saveMessage(firstname, lastname, phonenumber, email, arrival, depature, persons, room);
+
+            //show alert
+            document.querySelector('.alert').style.display = 'block';
+
+            //Hide alert after 3 s
+            setTimeout(function() {
+                    document.querySelector('.alert').style.display = 'none';
+                }, 3000)
+                //clear form
+            document.getElementById('RegistrationForm').reset();
+        }
+        //function to get form values
+
+        function getInputVal(id) {
+            return document.getElementById(id).value;
+        }
+
+        //save message to firebase
+        function saveMessage(firstname, lastname, phonenumber, email, arrival, depature, persons, room) {
+            let newMessageRef = messagesRef.push();
+            newMessageRef.set({
+                firstname: firstname,
+                lastname: lastname,
+                phonenumber: phonenumber,
+                email: email,
+                arrival: arrival,
+                depature: depature,
+                persons: persons,
+                room: room
+            })
+        }
+    </script>
+
+</body>
+
+</html>

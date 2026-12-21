@@ -1,0 +1,102 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-image: url(hotel.jpg);
+    background-position: center;
+    background-size: auto;
+}
+
+#form {
+    background-color: rgba(248, 250, 250, 0.826);
+    height: 432px;
+    width: 835px;
+    margin: auto;
+    margin-top: 100px;
+    opacity: 0.7;
+}
+
+#first-group {
+    border: none;
+    width: 421px;
+    margin-top: -10px;
+    position: absolute;
+    color: black;
+    font-weight: bolder;
+}
+
+.contact form p {
+    margin: 0;
+}
+
+#content {
+    border: 1px solid rgb(14, 14, 14);
+    margin: 10px;
+    margin-left: 8px;
+    padding: 5px;
+}
+
+#content #input-group {
+    border: none;
+    outline: none;
+    background: transparent;
+    margin-left: 8px;
+    width: 300px;
+    color: rgb(15, 14, 14);
+}
+
+.alert {
+    text-align: center;
+    padding: 10px;
+    background-color: #79c879;
+    color: rgb(21, 20, 20);
+    margin-bottom: 10px;
+    display: none;
+}
+
+::placeholder {
+    color: rgb(14, 4, 4);
+}
+
+.fa {
+    display: inline-block;
+    color: rgb(163, 99, 147);
+    border-right: 1px solid #fff;
+    padding: 8px;
+    margin-left: 8px;
+}
+
+#second-group {
+    border: none;
+    width: 426px;
+    margin-top: 60px;
+    margin-left: 412px;
+    color: black;
+    font-weight: bolder;
+}
+
+#submit {
+    margin-top: 30px;
+    margin-left: 600px;
+    background: #021c46;
+    color: #fff;
+    width: 150px;
+    border: 1px solid rgb(22, 20, 20);
+    outline: none;
+    padding: 10px;
+    font-size: 20px;
+}
+
+.header nav a {
+    color: #0c437f;
+    text-decoration: none;
+    font-weight: 500px;
+    border-color: black;
+    background-color: #90959e;
+}
+
+nav {
+    padding-top: 9px;
+}
